@@ -71,3 +71,19 @@
 - **Alternatywy:** liniowy SVM jak w lab07, ResNet18 uczony od zera.
 - **Uzasadnienie:** klasa większościowa pokazuje dolną granicę. Cechy klasyczne pokazują, ile da się osiągnąć bez sieci, metodami z wcześniejszych zajęć. Wynik na teście: macro-F1 0,09 i 0,25. ResNet18 od zera zostanie dodany przy treningu jako trzeci wariant, tak jak w lab09.
 - **Odnośnik:** `notebooks/02_baseline.ipynb`, `results/experiments.csv`
+
+## 10. Augmentacja danych treningowych
+
+- **Data:** 2026-12-24
+- **Decyzja:** losowy wycinek 50–100% obrazu (`RandomResizedCrop`), odbicia w poziomie i w pionie, obrót o 90° z prawdopodobieństwem 0,5 i lekki `ColorJitter` (jasność i kontrast 0,2, nasycenie 0,1).
+- **Alternatywy:** brak augmentacji, transformacja z lab09 (wycinek i odbicie w poziomie), obrót o dowolny kąt.
+- **Uzasadnienie:** 1620 obrazów treningowych to mało dla sieci z 11 mln parametrów, a baseline z HOG pokazał, jak szybko model zapamiętuje trening. Zdjęcia zmian skórnych nie mają ustalonej orientacji, więc odbicia i obroty o 90° dają 8 poprawnych wersji każdego obrazu. `ColorJitter` symuluje różne oświetlenie przy zdjęciach telefonem. Zmiana koloru jest mała, bo kolor zmiany jest ważną cechą diagnostyczną. Obrót o dowolny kąt odrzuciłem, bo na podglądzie dawał czarne rogi.
+- **Odnośnik:** `notebooks/03_training.ipynb` (sekcja 1)
+
+## 11. Preprocessing walidacyjny bez wycinania środka
+
+- **Data:** 2026-12-24
+- **Decyzja:** obraz skalowany od razu do 224×224 (`Resize((224, 224))`), normalizacja statystykami ImageNet.
+- **Alternatywy:** `Resize(256)` + `CenterCrop(224)`, jak w wagach ImageNet i w lab09.
+- **Uzasadnienie:** 99,6% obrazów jest kwadratowych, więc skalowanie do kwadratu ich nie zniekształca. `CenterCrop` obcina ok. 12% obrazu przy krawędziach, a zmiana nie zawsze jest na środku. Pojedyncze skalowanie łatwo też wiernie odtworzyć w API przez Pillow i NumPy. Statystyki ImageNet, bo backbone był uczony na tak znormalizowanych danych.
+- **Odnośnik:** `notebooks/03_training.ipynb` (sekcja 1)

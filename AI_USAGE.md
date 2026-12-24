@@ -16,6 +16,7 @@ Jako asystenta do pisania kodu i wyszukiwania źródeł. Decyzje projektowe (wyb
 | Dane | kod podziału po pacjencie i usuwania duplikatów (`src/split.py`), przygotowanie zmniejszonego zbioru (`src/prepare_data.py`) |
 | EDA | kod notebooka `01_eda.ipynb`, wyszukanie wyników referencyjnych w literaturze |
 | Baseline | kod notebooka `02_baseline.ipynb` i zapisu eksperymentów (`src/experiments.py`) |
+| Trening | kod notebooka `03_training.ipynb` na podstawie funkcji `train_model` z lab09 |
 
 ## Przykłady, gdy AI się pomyliło
 
@@ -30,3 +31,7 @@ Jak wykryłem: obejrzałem kilka par na obrazkach i pokazywały zupełnie różn
 W pierwszej wersji `src/split.py` duplikaty były usuwane po sumie md5, czyli tylko pliki identyczne co do bajta. W EDA dHash 16×16 znalazł jednak 16 par, a md5 tylko 15. Szesnasta para (pacjent PAT_380) to prawie identyczne zdjęcie z etykietami SCC i BCC, zapisane trochę inaczej. Po porównaniu obu list zmieniłem `split.py` tak, żeby używał tego samego dHash co EDA.
 
 Oba przypadki są opisane w `notebooks/01_eda.ipynb` (sekcja 7) i w `DECISIONS.md` (wpis 5).
+
+### Obrót w augmentacji
+
+AI zaproponowało w transformacji treningowej losowy obrót do 20°. Przy szybkim teście na CPU obejrzałem podgląd batcha i na kilku obrazach były czarne rogi po obrocie. W API takich artefaktów nie będzie, a sieć mogłaby się ich uczyć. Zamieniłem to na obrót o 90° wykonywany po wycięciu kwadratu 224×224, który nie zostawia pustych miejsc. Opis jest w `notebooks/03_training.ipynb` (sekcja 1) i w `DECISIONS.md` (wpis 10).
