@@ -23,3 +23,19 @@
 - **Alternatywy:** Google Colab, trening lokalny.
 - **Uzasadnienie:** lokalna karta NVIDIA nie działa (brak sterownika). Kaggle podaje stały limit ok. 30 h GPU tygodniowo, dataset wgrywa się raz, a „Save & Run All” liczy w tle bez otwartej przeglądarki. Colab nie publikuje limitów dla darmowego konta i rozłącza bezczynne sesje.
 - **Odnośnik:** [dokumentacja Kaggle Notebooks](https://www.kaggle.com/docs/notebooks)
+
+## 4. Podział po pacjencie
+
+- **Data:** 2026-12-24
+- **Decyzja:** jeden podział train/val/test ok. 71/14/14% przez `StratifiedGroupKFold` z grupą `patient_id`, ziarno 42.
+- **Alternatywy:** losowy podział po obrazach, podział po zmianie (`lesion_id`), 5-krotna walidacja krzyżowa.
+- **Uzasadnienie:** 64% obrazów należy do pacjentów z kilkoma zdjęciami. Przy losowym podziale ta sama zmiana trafiłaby do treningu i testu. Podział po zmianie też nie wystarcza, bo ten sam pacjent może mieć kilka zmian. W pracy z Mathematics (2026) taki podział zawyżał macro-F1 o ok. 4,75 pkt proc. Stratyfikacja trzyma proporcje klas, co jest ważne przy 52 czerniakach. Walidacja krzyżowa dałaby stabilniejszy wynik, ale każdy wariant trzeba by trenować 5 razy, a dalsze etapy (ONNX, INT8, benchmark) potrzebują jednego modelu i jednego stałego testu.
+- **Odnośnik:** `src/split.py`, `results/splits.csv`, `notebooks/01_eda.ipynb` (sekcje 4 i 8)
+
+## 5. Usunięcie duplikatów ze sprzecznymi etykietami
+
+- **Data:** 2026-12-24
+- **Decyzja:** przed podziałem usuwam oba obrazy z pary prawie identycznych zdjęć, jeśli mają różne etykiety (26 obrazów), a przy zgodnej etykiecie zostawiam jeden (usuwam 3). Zostaje 2269 obrazów.
+- **Alternatywy:** zostawić wszystko, zostawić jeden losowy obraz z pary.
+- **Uzasadnienie:** 16 par zdjęć tego samego pacjenta jest przypisanych do dwóch różnych zmian, w 13 z nich z różną diagnozą. Model dostaje cały obraz i nie da się ustalić, której zmiany dotyczy etykieta. Wybór jednej z etykiet byłby zgadywaniem. Duplikaty szukane są przez dHash 16×16 z progiem 10. Pierwsza próba z dHash 8×8 dała ponad 1000 fałszywych par między różnymi pacjentami.
+- **Odnośnik:** `src/split.py` (`remove_duplicates`), `results/removed_duplicates.csv`, `notebooks/01_eda.ipynb` (sekcja 7)
