@@ -39,3 +39,11 @@
 - **Alternatywy:** zostawić wszystko, zostawić jeden losowy obraz z pary.
 - **Uzasadnienie:** 16 par zdjęć tego samego pacjenta jest przypisanych do dwóch różnych zmian, w 13 z nich z różną diagnozą. Model dostaje cały obraz i nie da się ustalić, której zmiany dotyczy etykieta. Wybór jednej z etykiet byłby zgadywaniem. Duplikaty szukane są przez dHash 16×16 z progiem 10. Pierwsza próba z dHash 8×8 dała ponad 1000 fałszywych par między różnymi pacjentami.
 - **Odnośnik:** `src/split.py` (`remove_duplicates`), `results/removed_duplicates.csv`, `notebooks/01_eda.ipynb` (sekcja 7)
+
+## 6. Model korzysta tylko z obrazu
+
+- **Data:** 2026-12-24
+- **Decyzja:** dane kliniczne z `metadata.csv` (wiek, wywiad, objawy) nie są wejściem modelu.
+- **Alternatywy:** model łączący obraz i dane kliniczne (np. MetaBlock).
+- **Uzasadnienie:** API ma przyjmować samo zdjęcie. Część danych klinicznych ma ok. 35% braków. Dane kliniczne poprawiają wynik o kilka punktów, ale to nie jest celem projektu.
+- **Odnośnik:** `notebooks/01_eda.ipynb` (sekcja 6)
