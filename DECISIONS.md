@@ -55,3 +55,19 @@
 - **Alternatywy:** oryginalne obrazy, 256 px, JPEG.
 - **Uzasadnienie:** mediana rozdzielczości to 780 px, a sieć dostaje 224×224, więc oryginały to głównie niepotrzebny rozmiar i wolne wczytywanie. 384 px zostawia zapas na losowe wycinanie przy augmentacji. PNG, bo nie chcę dokładać artefaktów JPEG. Przy okazji RGBA jest zamieniane na RGB, a kanał alfa we wszystkich plikach jest pełny, więc nic nie ginie. API dostaje oryginał, więc po drodze jest jedno skalowanie mniej niż w treningu. Sprawdzę to przy teście zgodności preprocessingu.
 - **Odnośnik:** `src/prepare_data.py`
+
+## 8. Wybór modelu po macro-F1 na walidacji
+
+- **Data:** 2026-12-24
+- **Decyzja:** hiperparametry i najlepszą epokę wybieram po macro-F1 na zbiorze walidacyjnym. Test liczę raz, dla wybranego wariantu.
+- **Alternatywy:** dokładność (jak w lab09), strata walidacyjna.
+- **Uzasadnienie:** przy niezbalansowaniu 16:1 klasyfikator zawsze zwracający BCC ma 37% dokładności i macro-F1 0,09. Dokładność nagradza dobre wyniki na BCC i ACK, a macro-F1 traktuje każdą klasę jednakowo.
+- **Odnośnik:** `notebooks/02_baseline.ipynb`, `results/experiments.csv`
+
+## 9. Baseline bez uczenia głębokiego
+
+- **Data:** 2026-12-24
+- **Decyzja:** dwa punkty odniesienia: klasa większościowa oraz histogram HSV + HOG z regresją logistyczną (`class_weight="balanced"`).
+- **Alternatywy:** liniowy SVM jak w lab07, ResNet18 uczony od zera.
+- **Uzasadnienie:** klasa większościowa pokazuje dolną granicę. Cechy klasyczne pokazują, ile da się osiągnąć bez sieci, metodami z wcześniejszych zajęć. Wynik na teście: macro-F1 0,09 i 0,25. ResNet18 od zera zostanie dodany przy treningu jako trzeci wariant, tak jak w lab09.
+- **Odnośnik:** `notebooks/02_baseline.ipynb`, `results/experiments.csv`
