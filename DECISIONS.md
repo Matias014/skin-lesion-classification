@@ -47,3 +47,11 @@
 - **Alternatywy:** model łączący obraz i dane kliniczne (np. MetaBlock).
 - **Uzasadnienie:** API ma przyjmować samo zdjęcie. Część danych klinicznych ma ok. 35% braków. Dane kliniczne poprawiają wynik o kilka punktów, ale to nie jest celem projektu.
 - **Odnośnik:** `notebooks/01_eda.ipynb` (sekcja 6)
+
+## 7. Zmniejszony zbiór pod Kaggle
+
+- **Data:** 2026-12-24
+- **Decyzja:** obrazy skalowane tak, żeby krótszy bok miał 384 px (mniejszych nie powiększam), zapisane jako PNG w układzie `train/val/test/<klasa>/` dla `ImageFolder`. Archiwum ma 427 MB zamiast 3,4 GB.
+- **Alternatywy:** oryginalne obrazy, 256 px, JPEG.
+- **Uzasadnienie:** mediana rozdzielczości to 780 px, a sieć dostaje 224×224, więc oryginały to głównie niepotrzebny rozmiar i wolne wczytywanie. 384 px zostawia zapas na losowe wycinanie przy augmentacji. PNG, bo nie chcę dokładać artefaktów JPEG. Przy okazji RGBA jest zamieniane na RGB, a kanał alfa we wszystkich plikach jest pełny, więc nic nie ginie. API dostaje oryginał, więc po drodze jest jedno skalowanie mniej niż w treningu. Sprawdzę to przy teście zgodności preprocessingu.
+- **Odnośnik:** `src/prepare_data.py`
