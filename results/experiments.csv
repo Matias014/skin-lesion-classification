@@ -13,3 +13,6 @@ date,model,params,val_acc,val_macro_f1,test_acc,test_macro_f1,notes
 2026-12-24 08:55,logreg_kolor+hog,alpha=10.0,0.3415,0.2644,,,"baseline, cechy klasyczne"
 2026-12-24 08:55,logreg_kolor+hog,alpha=1.0,0.3385,0.2603,,,"baseline, cechy klasyczne"
 2026-12-24 08:56,logreg_kolor+hog,alpha=100.0,0.3446,0.2785,0.3241,0.2536,"baseline, wybrany na walidacji"
+2026-12-25 18:31,resnet18_frozen,"fc lr=0.01, SGD momentum=0.9, wd=1e-4, StepLR(7, 0.1), epochs=25, batch=32, best_epoch=11",0.56,0.4742,,,Kaggle T4
+2026-12-25 18:36,resnet18_finetune,"backbone lr=0.001, fc lr=0.01, SGD momentum=0.9, wd=1e-4, StepLR(7, 0.1), epochs=25, batch=32, best_epoch=17",0.6554,0.6018,,,Kaggle T4
+2026-12-25 18:42,resnet18_scratch,"lr=0.01, SGD momentum=0.9, wd=1e-4, StepLR(7, 0.1), epochs=25, batch=32, best_epoch=23",0.4246,0.3235,,,Kaggle T4

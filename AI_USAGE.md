@@ -16,13 +16,13 @@ Jako asystenta do pisania kodu i wyszukiwania źródeł. Decyzje projektowe (wyb
 | Dane | kod podziału po pacjencie i usuwania duplikatów (`src/split.py`), przygotowanie zmniejszonego zbioru (`src/prepare_data.py`) |
 | EDA | kod notebooka `01_eda.ipynb`, wyszukanie wyników referencyjnych w literaturze |
 | Baseline | kod notebooka `02_baseline.ipynb` i zapisu eksperymentów (`src/experiments.py`) |
-| Trening | kod notebooka `03_training.ipynb` na podstawie funkcji `train_model` z lab09 |
+| Trening | kod notebooka `03_training.ipynb` |
 
 ## Przykłady, gdy AI się pomyliło
 
 ### Wykrywanie duplikatów (dHash 8×8)
 
-AI zaproponowało wyszukiwanie prawie identycznych zdjęć przez dHash 8×8 (64 bity) z progiem odległości 4. Wyszło 1093 pary, z czego 1074 od różnych pacjentów. Gdyby to była prawda, oznaczałoby to ogromny wyciek między podziałami.
+AI zaproponowało wyszukiwanie prawie identycznych zdjęć przez dHash 8×8 (64 bity) z progiem odległości 4. Wyszły 1093 pary, z czego 1074 od różnych pacjentów. Gdyby to była prawda, oznaczałoby to ogromny wyciek między podziałami.
 
 Jak wykryłem: obejrzałem kilka par na obrazkach i pokazywały zupełnie różne zmiany, często u różnych osób. Na jednolitej skórze tak mały hash koduje głównie kierunek oświetlenia, a nie treść zdjęcia. Po zmianie na hash 16×16 (256 bitów) widać wyraźną przerwę: pary od tego samego pacjenta mają odległość 0–10, a najbliższa para od różnych pacjentów ma 16. Próg ustawiłem na 10.
 

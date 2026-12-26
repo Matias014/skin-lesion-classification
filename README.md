@@ -29,6 +29,9 @@ src/
   prepare_data.py      zmniejszony zbiór pod Kaggle
   experiments.py       zapis uruchomień do results/experiments.csv
 results/               podział, log eksperymentów, wykresy
+  training/            krzywe uczenia i historia treningu
+models/
+  resnet18_finetune.pt wagi najlepszego modelu
 DECISIONS.md           dziennik decyzji
 ```
 
