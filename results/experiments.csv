@@ -16,3 +16,9 @@ date,model,params,val_acc,val_macro_f1,test_acc,test_macro_f1,notes
 2026-12-25 18:31,resnet18_frozen,"fc lr=0.01, SGD momentum=0.9, wd=1e-4, StepLR(7, 0.1), epochs=25, batch=32, best_epoch=11",0.56,0.4742,,,Kaggle T4
 2026-12-25 18:36,resnet18_finetune,"backbone lr=0.001, fc lr=0.01, SGD momentum=0.9, wd=1e-4, StepLR(7, 0.1), epochs=25, batch=32, best_epoch=17",0.6554,0.6018,,,Kaggle T4
 2026-12-25 18:42,resnet18_scratch,"lr=0.01, SGD momentum=0.9, wd=1e-4, StepLR(7, 0.1), epochs=25, batch=32, best_epoch=23",0.4246,0.3235,,,Kaggle T4
+2026-12-26 17:18,resnet18_finetune_s42,"finetune, backbone lr=0.001, fc lr=0.01, SGD momentum=0.9, wd=0.0001, dropout=0.0, wagi w stracie, seed=42, StepLR(7, 0.1), epochs=15, batch=32, best_epoch=11",0.6646,0.5956,,,Kaggle T4
+2026-12-26 17:21,resnet18_finetune_s1,"finetune, backbone lr=0.001, fc lr=0.01, SGD momentum=0.9, wd=0.0001, dropout=0.0, wagi w stracie, seed=1, StepLR(7, 0.1), epochs=15, batch=32, best_epoch=9",0.6431,0.6057,,,Kaggle T4
+2026-12-26 17:25,resnet18_finetune_s2,"finetune, backbone lr=0.001, fc lr=0.01, SGD momentum=0.9, wd=0.0001, dropout=0.0, wagi w stracie, seed=2, StepLR(7, 0.1), epochs=15, batch=32, best_epoch=9",0.6677,0.6043,,,Kaggle T4
+2026-12-26 17:28,resnet18_sampler,"finetune, backbone lr=0.001, fc lr=0.01, SGD momentum=0.9, wd=0.0001, dropout=0.0, WeightedRandomSampler, seed=42, StepLR(7, 0.1), epochs=15, batch=32, best_epoch=14",0.6892,0.6097,,,Kaggle T4
+2026-12-26 17:31,resnet18_wd_1e-3,"finetune, backbone lr=0.001, fc lr=0.01, SGD momentum=0.9, wd=0.001, dropout=0.0, wagi w stracie, seed=42, StepLR(7, 0.1), epochs=15, batch=32, best_epoch=15",0.64,0.6018,,,Kaggle T4
+2026-12-26 17:34,resnet18_dropout_0.5,"finetune, backbone lr=0.001, fc lr=0.01, SGD momentum=0.9, wd=0.0001, dropout=0.5, wagi w stracie, seed=42, StepLR(7, 0.1), epochs=15, batch=32, best_epoch=11",0.6708,0.5765,,,Kaggle T4

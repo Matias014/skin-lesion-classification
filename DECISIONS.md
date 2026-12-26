@@ -95,3 +95,11 @@
 - **Alternatywy:** zamrożony backbone (uczona tylko `fc`), ResNet18 uczony od zera.
 - **Uzasadnienie:** na walidacji fine-tuning ma macro-F1 0,60, zamrożony backbone 0,47, a sieć od zera 0,32 (HSV + HOG: 0,28). Różnica 0,13 między fine-tuningiem a zamrożonym backbone'em jest dużo większa niż wahania między epokami (ok. 0,03), więc nie jest przypadkowa. Cechy z ImageNet trzeba douczyć, bo zdjęcia zmian skórnych wyglądają inaczej niż obrazy z ImageNet. Czas treningu jest podobny (5–6 min na T4), więc koszt nie przemawia za zamrożonym wariantem. Fine-tuning się przeucza (macro-F1 0,78 na treningu), co sprawdzę w kolejnych próbach.
 - **Odnośnik:** `notebooks/03_training.ipynb`, `results/training/learning_curves.png`, `results/experiments.csv`
+
+## 13. Wagi w stracie, bez dodatkowej regularyzacji
+
+- **Data:** 2026-12-26
+- **Decyzja:** zostaję przy fine-tuningu z wagami klas w stracie i `weight_decay` 1e-4, bez dropoutu. Model końcowy to dalej `models/resnet18_finetune.pt` z `03_training.ipynb` (macro-F1 0,602 na walidacji).
+- **Alternatywy:** `WeightedRandomSampler` zamiast wag w stracie (0,610), `weight_decay` 1e-3 (0,602), dropout 0,5 przed `fc` (0,577).
+- **Uzasadnienie:** to samo ustawienie z trzema ziarnami daje 0,602 ± 0,005 (zakres 0,596–0,606), więc różnica samplera (+0,008) i większego `weight_decay` (0) mieści się w szumie. Sampler przy tym mocniej się przeucza (macro-F1 na treningu 0,87 zamiast 0,79). Dropout pogarsza wynik o ok. 0,025. Wybór samplera tylko dlatego, że ma najwyższy wynik na walidacji z 7 czerniakami, byłby dopasowaniem do szumu. Przy równych wynikach zostaję przy prostszym i już sprawdzonym wariancie.
+- **Odnośnik:** `notebooks/04_experiments.ipynb`, `results/training/experiments_curves.png`, `results/experiments.csv`
