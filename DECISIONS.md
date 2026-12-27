@@ -103,3 +103,11 @@
 - **Alternatywy:** `WeightedRandomSampler` zamiast wag w stracie (0,610), `weight_decay` 1e-3 (0,602), dropout 0,5 przed `fc` (0,577).
 - **Uzasadnienie:** to samo ustawienie z trzema ziarnami daje 0,602 ± 0,005 (zakres 0,596–0,606), więc różnica samplera (+0,008) i większego `weight_decay` (0) mieści się w szumie. Sampler przy tym mocniej się przeucza (macro-F1 na treningu 0,87 zamiast 0,79). Dropout pogarsza wynik o ok. 0,025. Wybór samplera tylko dlatego, że ma najwyższy wynik na walidacji z 7 czerniakami, byłby dopasowaniem do szumu. Przy równych wynikach zostaję przy prostszym i już sprawdzonym wariancie.
 - **Odnośnik:** `notebooks/04_experiments.ipynb`, `results/training/experiments_curves.png`, `results/experiments.csv`
+
+## 14. Próg „unknown” na pewności z softmaxa
+
+- **Data:** 2026-12-27
+- **Decyzja:** jeśli najwyższe prawdopodobieństwo z softmaxa jest mniejsze niż 0,51, model zwraca `unknown`. Próg to największa wartość (zaokrąglona w dół do 0,01), przy której na walidacji odrzucone jest najwyżej 10% obrazów. Regułę ustaliłem przed policzeniem testu.
+- **Alternatywy:** próg dający określoną dokładność na przyjętych (np. 80%), osobny próg dla każdej klasy, brak progu.
+- **Uzasadnienie:** model myli się w ok. 35% przypadków, a pewność błędnych i poprawnych predykcji mocno się nakłada, więc wysoki próg odrzucałby głównie poprawne odpowiedzi. Dokładność 80% na przyjętych wymagałaby progu 0,92 i odrzucenia ok. 63% obrazów walidacyjnych. Osobne progi dla klas przy 7–8 czerniakach w walidacji byłyby dobrane do pojedynczych obrazów. Na teście próg odrzuca 16% obrazów, z czego 65% to błędy, a dokładność na przyjętych rośnie z 0,64 do 0,69. Próg nie wykrywa zdjęć, które nie przedstawiają zmian skórnych: kot, kawa i inne zdjęcia z `skimage.data` dostały klasę z pewnością 0,65–0,99.
+- **Odnośnik:** `notebooks/05_evaluation.ipynb` (sekcje 2, 3 i 6), `results/evaluation/test_metrics.json`

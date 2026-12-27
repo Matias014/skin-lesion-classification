@@ -1,0 +1,27 @@
+{
+  "model": "resnet18_finetune",
+  "classes": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "threshold": 0.51,
+  "val_accuracy": 0.6554,
+  "val_macro_f1": 0.6018,
+  "test_accuracy": 0.6389,
+  "test_macro_f1": 0.5838,
+  "test_balanced_accuracy": 0.6109,
+  "test_f1_per_class": {
+    "ACK": 0.6857,
+    "BCC": 0.6697,
+    "MEL": 0.5,
+    "NEV": 0.7368,
+    "SCC": 0.2759,
+    "SEK": 0.6349
+  },
+  "test_unknown_rate": 0.1605,
+  "test_accuracy_kept": 0.6949
+}

@@ -25,12 +25,14 @@ notebooks/
   02_baseline.ipynb    baseline bez uczenia głębokiego
   03_training.ipynb    trening ResNet18 (Kaggle)
   04_experiments.ipynb dodatkowe eksperymenty z fine-tuningiem (Kaggle)
+  05_evaluation.ipynb  ocena na teście, próg „unknown”
 src/
   split.py             usuwanie duplikatów i podział po pacjencie
   prepare_data.py      zmniejszony zbiór pod Kaggle
   experiments.py       zapis uruchomień do results/experiments.csv
 results/               podział, log eksperymentów, wykresy
   training/            krzywe uczenia i historia treningu
+  evaluation/          wyniki na teście, macierz pomyłek, predykcje
 models/
   resnet18_finetune.pt wagi najlepszego modelu
 DECISIONS.md           dziennik decyzji
