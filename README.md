@@ -26,6 +26,7 @@ notebooks/
   03_training.ipynb    trening ResNet18 (Kaggle)
   04_experiments.ipynb dodatkowe eksperymenty z fine-tuningiem (Kaggle)
   05_evaluation.ipynb  ocena na teście, próg „unknown”
+  06_error_analysis.ipynb  10 najgorszych przykładów z testu
 src/
   split.py             usuwanie duplikatów i podział po pacjencie
   prepare_data.py      zmniejszony zbiór pod Kaggle
